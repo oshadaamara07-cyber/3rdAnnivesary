@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Anniversary for us❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 32px 16px 60px;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #fad0c4 100%);
+      overflow-x: hidden;
+      position: relative;
+      color: #333;
+    }
+
+    .heart-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.65;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.9); opacity: 0.7; }
+      100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+    }
+
+    /* Countdown Lock Screen */
+    .countdown-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #fad0c4 100%);
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    .countdown-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .countdown-card {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 40px 26px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(170, 25, 75, 0.25);
+      animation: popIn 0.7s ease;
+    }
+
+    .countdown-card h1 {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+      color: #800f2f;
+    }
+
+    .countdown-subtitle {
+      font-size: 1rem;
+      color: #590d22;
+      line-height: 1.6;
+      margin-bottom: 26px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .timer-box {
+      background: #fff0f3;
+      border: 1px solid #ffd6e0;
+      border-radius: 16px;
+      padding: 14px 6px;
+    }
+
+    .timer-value {
+      display: block;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #c9184a;
+      line-height: 1.2;
+    }
+
+    .timer-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #800f2f;
+      margin-top: 4px;
+    }
+
+    .countdown-note {
+      font-size: 0.92rem;
+      color: #7a2944;
+      font-weight: 600;
+    }
+
+    /* Couple & Bouquet Intro Overlay */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #ff9ebb 0%, #c9184a 65%, #590d22 100%);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .intro-overlay.active {
+      display: flex;
+    }
+
+    .intro-overlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Full-screen flower cover layer */
+    .flower-cover {
+      position: fixed;
+      inset: 0;
+      z-index: 7;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgba(255, 227, 236, 0) 0%, rgba(201, 24, 74, 0) 100%);
+      transition: background 0.6s ease;
+    }
+
+    .intro-overlay.cover-flowers .flower-cover {
+      background: radial-gradient(circle at center, rgba(255, 200, 221, 0.92) 0%, rgba(255, 117, 140, 0.96) 55%, rgba(164, 19, 60, 0.98) 100%);
+    }
+
+    .intro-stage {
+      position: relative;
+      width: min(760px, 96vw);
+      height: min(520px, 82vh);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Sudden Center Title Reveal */
+    .intro-title {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      font-weight: 800;
+      text-shadow: 0 10px 30px rgba(89, 13, 34, 0.55);
+      opacity: 0;
+      transform: scale(0.35);
+      transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.18, 1.35, 0.35, 1);
+      z-index: 9;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+
+    .intro-title.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .intro-title span {
+      display: block;
+      font-size: clamp(1rem, 2.8vw, 1.4rem);
+      font-weight: 700;
+      color: #fff0f3;
+      margin-top: 10px;
+      letter-spacing: 2px;
+    }
+
+    .couple-svg {
+      position: relative;
+      width: min(360px, 78vw);
+      height: auto;
+      z-index: 3;
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35));
+    }
+
+    .person-left {
+      transform: translateX(-180px);
+      opacity: 0;
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+
+    .person-right {
+      transform: translateX(180px);
+      opacity: 0;
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+
+    .intro-overlay.walk-in .person-left,
+    .intro-overlay.walk-in .person-right {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .bouquet {
+      position: absolute;
+      bottom: 120px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.4);
+      font-size: clamp(2.8rem, 9vw, 4.8rem);
+      opacity: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .intro-overlay.toss .bouquet {
+      animation: tossBouquet 1.3s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+    }
+
+    @keyframes tossBouquet {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 0) scale(0.5) rotate(-15deg);
+      }
+      45% {
+        opacity: 1;
+        transform: translate(-50%, -240px) scale(1.45) rotate(18deg);
+      }
+      85% {
+        opacity: 1;
+        transform: translate(-50%, -180px) scale(2.1) rotate(-10deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -160px) scale(2.8) rotate(25deg);
+      }
+    }
+
+    /* Dense flower burst covering whole screen */
+    .burst-flower {
+      position: fixed;
+      left: 50%;
+      top: 48%;
+      pointer-events: none;
+      z-index: 8;
+      opacity: 0;
+      animation: burstOut var(--dur, 1.8s) cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes burstOut {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+      }
+      55% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--sc, 1.6)) rotate(var(--rot, 180deg));
+      }
+      100% {
+        opacity: 0.95;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty) + 60px)) scale(var(--sc, 1.8)) rotate(calc(var(--rot, 180deg) + 120deg));
+      }
+    }
+
+    .petal {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      z-index: 8;
+      animation: petalFall linear forwards;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-20px) rotate(0deg) translateX(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(540deg) translateX(55px);
+        opacity: 0.85;
+      }
+    }
+
+    /* Main Content Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .container.locked {
+      display: none;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 34px 26px;
+      box-shadow: 0 18px 45px rgba(170, 25, 75, 0.2);
+      animation: popIn 0.7s ease;
+    }
+
+    .hero-card {
+      text-align: center;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe3ec;
+      color: #c9184a;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      color: #800f2f;
+      font-size: 2.1rem;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      color: #800f2f;
+      font-size: 1.45rem;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .names {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #c9184a;
+      margin-bottom: 18px;
+    }
+
+    .message {
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 22px;
+      max-width: 560px;
+      margin-inline: auto;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      color: #fff;
+      border: none;
+      padding: 13px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(201, 24, 74, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(201, 24, 74, 0.38);
+    }
+
+    .surprise {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #fff0f3;
+      border: 1px dashed #ff758c;
+      color: #590d22;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .surprise.show {
+      display: block;
+      animation: fadeIn 0.45s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Timeline Section */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 3px solid #ff8fa3;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: #fff5f7;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid #ffd6e0;
+    }
+
+    .timeline-item::before {
+      content: "❤️";
+      position: absolute;
+      left: -39px;
+      top: 14px;
+      font-size: 16px;
+      background: #fff;
+      border-radius: 50%;
+      padding: 2px;
+    }
+
+    .timeline-date {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #c9184a;
+      margin-bottom: 4px;
+    }
+
+    .timeline-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #590d22;
+      margin-bottom: 6px;
+    }
+
+    .timeline-desc {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    /* Photo Gallery Section */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .photo-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      border: 1px solid #ffe3ec;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: #ffe5ec;
+    }
+
+    .photo-caption {
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #800f2f;
+      text-align: center;
+    }
+
+    /* Large Finale Photo Card */
+    .finale-photo-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(128, 15, 47, 0.14);
+      border: 1px solid #ffd6e0;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .finale-photo-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .finale-photo-card img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+      background: #ffe5ec;
+    }
+
+    .finale-photo-caption {
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #800f2f;
+      text-align: center;
+    }
+
+    /* Special Note Section */
+    .special-note-box {
+      background: #fff5f7;
+      border: 1px solid #ffd6e0;
+      border-radius: 18px;
+      padding: 22px 20px;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: #3d1c27;
+      white-space: pre-line;
+    }
+
+    .special-note-ending {
+      margin-top: 16px;
+      text-align: center;
+      font-weight: 700;
+      color: #c9184a;
+      font-size: 1.05rem;
+    }
+
+    /* Your Note Section */
+    .note-form {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 2px dashed #ffb3c1;
+      text-align: center;
+    }
+
+    .note-form h3 {
+      color: #800f2f;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid #ffd6e0;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #333;
+      resize: vertical;
+      margin-bottom: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .note-textarea:focus {
+      border-color: #ff4d6d;
+      box-shadow: 0 0 0 4px rgba(255, 77, 109, 0.12);
+    }
+
+    .note-status {
+      display: none;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #c9184a;
+    }
+
+    .note-status.show {
+      display: block;
+    }
+
+    /* Lightbox Popup */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 78vh;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      color: #fff;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: #ff4d6d;
+      color: #fff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .footer {
+      text-align: center;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 420px) {
+      .timer-grid {
+        gap: 6px;
+      }
+      .timer-value {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="heart-bg" id="heartBg"></div>
+
+  <!-- Countdown Screen (Locked until 2026-12-21 12:00 AM Sri Lanka Time) -->
+  <div class="countdown-screen" id="countdownScreen">
+    <div class="countdown-card">
+      <div class="badge">✨ Coming Soon • 2026.12.21 ✨</div>
+      <h1>තව ටික වෙලාවයි 💖</h1>
+      <p class="countdown-subtitle">
+        අපේ 3rd Anniversary එකට හරියටම රෑ 12:00 ට මේ special surprise එක open වේවි ⏳❤️
+      </p>
+
+      <div class="timer-grid">
+        <div class="timer-box">
+          <span class="timer-value" id="cdDays">00</span>
+          <span class="timer-label">දින</span>
+        </div>
+        <div class="timer-box">
+          <span class="timer-value" id="cdHours">00</span>
+          <span class="timer-label">පැය</span>
+        </div>
+        <div class="timer-box">
+          <span class="timer-value" id="cdMinutes">00</span>
+          <span class="timer-label">මිනිත්තු</span>
+        </div>
+        <div class="timer-box">
+          <span class="timer-value" id="cdSeconds">00</span>
+          <span class="timer-label">තත්පර</span>
+        </div>
+      </div>
+
+      <div class="countdown-note">DULANGA &amp; OSHADA 💕</div>
+    </div>
+  </div>
+
+  <!-- Couple & Bouquet Intro Overlay -->
+  <div class="intro-overlay" id="introOverlay">
+    <div class="flower-cover" id="flowerCover"></div>
+
+    <div class="intro-title" id="introTitle">
+      Happy Anniversary for us ❤️
+      <span>DULANGA &amp; OSHADA</span>
+    </div>
+
+    <div class="intro-stage">
+      <div class="bouquet" id="bouquet">💐</div>
+
+      <svg class="couple-svg" viewBox="0 0 360 280" aria-hidden="true">
+        <!-- Left person walking in -->
+        <g class="person-left">
+          <circle cx="115" cy="72" r="24" fill="#ffe5ec" />
+          <path d="M92 66 Q115 36 138 66 Z" fill="#3a0ca3" />
+          <circle cx="108" cy="72" r="3" fill="#2b2d42" />
+          <circle cx="123" cy="72" r="3" fill="#2b2d42" />
+          <path d="M111 82 Q115 88 120 82" stroke="#800f2f" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <rect x="92" y="100" width="46" height="86" rx="18" fill="#4cc9f0" />
+          <rect x="98" y="182" width="14" height="78" rx="7" fill="#2b2d42" />
+          <rect x="118" y="182" width="14" height="78" rx="7" fill="#2b2d42" />
+          <path d="M134 118 Q165 138 175 152" stroke="#ffe5ec" stroke-width="11" stroke-linecap="round" fill="none" />
+        </g>
+
+        <!-- Right person walking in -->
+        <g class="person-right">
+          <circle cx="245" cy="74" r="23" fill="#fff0f3" />
+          <path d="M220 72 Q245 34 270 76 L272 132 L222 126 Z" fill="#590d22" />
+          <circle cx="238" cy="74" r="3" fill="#2b2d42" />
+          <circle cx="252" cy="74" r="3" fill="#2b2d42" />
+          <path d="M241 84 Q245 89 249 84" stroke="#800f2f" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <path d="M222 102 L268 102 L282 192 L208 192 Z" fill="#ff4d6d" />
+          <rect x="230" y="190" width="12" height="70" rx="6" fill="#ffe5ec" />
+          <rect x="248" y="190" width="12" height="70" rx="6" fill="#ffe5ec" />
+          <path d="M226 118 Q196 138 185 152" stroke="#fff0f3" stroke-width="11" stroke-linecap="round" fill="none" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Main Anniversary Content -->
+  <div class="container locked" id="mainContent">
+    <!-- Hero Card -->
+    <section class="card hero-card">
+      <div class="badge">✨ 3rd Anniversary • 2023.12.21 ✨</div>
+      <h1>Happy Anniversary! 💖</h1>
+      <div class="names">DULANGA &amp; OSHADA</div>
+
+      <p class="message">
+        අපේ මේ ගමනේ හැම මොහොතක්ම මට ගොඩක් වටිනවා. ඔයා ළඟ ඉන්න නිසා ජීවිතේ
+        හැම දවසක්ම තවත් ලස්සන වෙනවා. තව ගොඩක් කාලයක් එකට සතුටින් ඉන්න ලැබේවා!
+      </p>
+
+      <button class="btn" id="surpriseBtn">💌 TAP THIS</button>
+
+      <div class="surprise" id="surpriseBox">
+        <strong>I LOVE YOU BABY ❤️</strong><br />
+        I’m so lucky to have you in my life. 💕
+      </div>
+    </section>
+
+    <!-- Memories Timeline -->
+    <section class="card">
+      <h2>🕰️ අපේ ලස්සන මතක (Our Timeline)</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">📅 2023.11.13</div>
+          <div class="timeline-title">අපි මුලින්ම හමුවුණ දවස ✨</div>
+          <div class="timeline-desc">
+            අපේ කතාව පටන් ගත්ත ඒ ලස්සන දවස. එදා ඉඳන් අද වෙනකම් හැම මොහොතක්ම හරිම විශේෂයි.
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">📅 2023.12.21</div>
+          <div class="timeline-title">අපේ Anniversary එක 💖</div>
+          <div class="timeline-desc">
+            හැම බාධකයක්ම මැද්දේ එකට ආපු මේ ගමන ගැන මට ගොඩක් සතුටුයි. තව ඉස්සරහටත් හැමදාම එකට ඉමු..
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="card">
+      <h2>📸 අපේ Photos</h2>
+      <div class="gallery-grid">
+        <div class="photo-card" onclick="openLightbox(this)">
+          <img src="1.jpg" alt="Memory 1" />
+          <div class="photo-caption">අපේ ලස්සන දවසක් 💕</div>
+        </div>
+
+        <div class="photo-card" onclick="openLightbox(this)">
+          <img src="2.jpg" alt="Memory 2" />
+          <div class="photo-caption">හැමදාම මතක තියෙන මොහොතක් ✨</div>
+        </div>
+
+        <div class="photo-card" onclick="openLightbox(this)">
+          <img src="3.jpg" alt="Memory 3" />
+          <div class="photo-caption">ඔයා එක්ක ගෙවුණ සුන්දර වෙලාවක් 🌸</div>
+        </div>
+
+        <div class="photo-card" onclick="openLightbox(this)">
+          <img src="4.jpg" alt="Memory 4" />
+          <div class="photo-caption">Forever &amp; Always ❤️</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Note For You & Your Note -->
+    <section class="card">
+      <h2>💌 Special Note for You</h2>
+      <div class="special-note-box">
+අපි මේක පටන් අරන් දැන් හරියටම අවුරුදු 3ක් වෙනවා ⏳❤️. ඒ අතරතුරදි අපිට මේකේ ලස්සන තැන් තිබ්බා ✨... අවුල් තැන් තිබ්බා 💔... අපි ඒ ඔක්කොම දරාගෙන ආදරෙන් හෝ අකමැත්තෙන් හෝ වේවා අවුරුදු 3ක් හිටියා 🤍. මං එහෙම කියන්න හේතුව ඔයා දන්නවා ඇතිනෙ නේද 🤔. ඔයත් කාලයක් මේක වෙනුවෙන් දුක් වින්දා 😔 මාත් එහෙමයි. ඒක අපි දෙන්න පිලිගන්න ඕන දෙයක්නෙ නේද?
+
+කොහො කොහොම හරි මේ අවුරුදු 3ට අපි නොසෑහෙන්න ලං උනා 🫂. සාමාන්‍යයෙන් අපේ වයසෙ අනිත් අයට වඩා අපි ලං උනා. මං හිතන්නෙ ඒ හින්දා තමා අපිට ගොඩක් ප්‍රශ්න ආවෙ 🤷‍♂️. මං නම් කියන්නෙ ඒක හොදයි 👍. මේ කාලෙ එවා අපි තේරුම් ගත්තාම ඉස්සරහට ජීවත් වෙන්න ලේසි වෙයි කියලා හිතනවා 🌱.
+
+හැබැයි ඉතිම් පොඩි ප්‍රශ්නෙකුත් තියෙනවා... අර කතාවක් තියෙන්නෙ.. ලෝකෙ වෙනස් වෙන්නෙ නැති එකම දේ වෙනස්වීම කියලා 🔄. අන්න ඒ වගේ මේ කතාවත් වෙනස් වෙයිදෝ කියලා මං අපේ පහුගිය අවුරුද්දෙම කල්පනා කරා 😕. මොකද මේ ගෙවුන අවුරුද්දෙ තමා අපේ ගොඩක් ප්‍රශ්න උනේ... ගහ ගන්නවා, මරා ගන්නව, වැරදි වැඩ කරනවා, වෙන අයව ලොකු කරගන්නවා... කීයක් නම් දේවල්ද... කොහොම කොහොම හරි ඉතිම් අන්තිම වෙනකල් අල්ලන් හිටියා 💪. හැබැයි ඔයා 18 වෙනිදා කරපු වැඩේ නම් පොඩ්ඩක් අවුල් ඉතිම් 😬. හරි ඒක දැන් වැඩක් නෑ...
+
+කොහොම කොහොම හරි මේ සම්බන්දෙට නොසෑහෙන්න ප්‍රශ්න තියෙනවා ⛈️. අපේ ප්‍රශ්න පැත්තකට දැම්මොත් උඩින්ම තියෙන්නෙ අපේ ගෙදර අය 🏠. ඒ අය මේක නවත්තන්න මගෙ ඔලුවට ගොඩක් දේවල් දානවා... මං නම් ගනන් ගන්නෙ නෑ. හැබැයි ඔයා කරපු දේවල් එක්ක ඒ දේවල් හරිදෝ මන්දා කියලා හිතුන වෙලාවලුත් නැතුවාම නෙමේ 😔. කමක් නෑ. මං ඉතිම් ඒ දේවල් ගනන් ගන්නෙ නෑනෙ. අවුල කියන්නෙ පොඩ්ඩ බැරි උන ගමන් ඔයාලට කෝල් ගන්න එක 📞. ඒක ඔයාටත් එපා වෙනවනෙ. පෙරේදත් ගන්න ගියා. මං යන්තම් බේරගත්තා කොහොමහරි 😅.
+
+ඊලග අය තමා යාලුවෝ 👥... අපිට කවදාවත් එයලා වෙන්න බෑනෙ ඉතිම්... ඒ අය වගේ ඉන්න ගියොත් දැනටම මේක නැති වෙලා ගොඩක් කල්. ඔයා ගොඩක් වෙනස් උනේ යාලුවො හින්දා... මං ආස නෑ එහෙම වෙනස් වෙනවට. මං ඒකයි කිව්වෙ agri clz එකේ අයව අතේ දුරින් තියා ගන්න කියලා 🙅‍♂️. කතා බහ කරන්න. ඒක කමක් නෑ. ඕනෑවට වඩා දේවල් කියන්නයි එයාලා කියන දේවල් අහන්නයි යන්න එපා... කොහොමත් මේක නවතිනකල් බලන් ඉන්න අය ඉන්නවනේ නේද 😒... ප්‍රශ්න නම් ගොඩයි ඉතිම් කතා කරන්න ගියොත්...
+
+කොහොම කොහොම හරි අපි මුල් කාලෙ ගෙව්ව කාලෙ හරි ලස්සනයි 🌸...
+ඉස්කෝලෙ ටැප් එක ගාවට ඇවිල්ලා කතා කරන්නෙ 💧, එක්කො කාලෙ මං ඔයාගෙ පන්තියට ඇවිත් කාවහරි දොර ගාවින් තියලා හොරෙන් ඔයා ලග හිටපු කාලෙ 🏫... මං කැඩෙට් කරද්දි ඔයා හොස්ටල් එක ගාවට ඇවිත් අපි දුර ඉදන් හරි කතා කරපු කාලෙ 🫡... ඔයාලගෙ විභාග ඉවර උන දවසෙ පල්ලෙහා drama hall එකට ඇවිත් කතා කරපුවා 🎭... එදා නම් අපේ වෙලාව ආ.... ආ... මතකද නාට්‍ය තරග practice දවසක අපි තරු බැලුවා 🌟... ඔයා මගෙ ඔඩොක්කෙ ඉදගත්තා එදා... ඇයි ඊට පස්සෙ අපි සංගීත බඩු දාන්න උඩට ගියාට පස්සෙ කැරපොත්තෙක්ට බය වෙලා ඔයා මගෙ පිටිපස්සට වෙලා කෑ ගැහුවේ මාවත් අල්ලන් 🪳😱. එදා පඩි පෙලේදි මං ඔයාගෙ නලලට උම්ම එකකුත් දුන්නා 😘... එදාමද මංදා මං ඔයාව වඩා ගත්තා... ඒ දේවල් ඉතිම් කවද උනත් මතක් කර කර සතුටු වෙන්න පුලුවන් ලස්සන මතක 🥰... ඒ දේවල් මතකයක්ම වෙන්නෙ නැති වෙන්න අපි දෙන්න ඉතිම් කොහොම හරි වැඩේ කරන් ඉන්න ඕනෙ 💖.
+
+තව ඉතිම් ගොඩාක් දේවල් තියෙනවා...
+ඔයා බලන්න මං වාරියපොලා ආව දවස්... පැය කාලක් කතා කරලා යන්න ඉතිම් මං කුරුණෑගල ඉදන් ආවනේ 🚌... ඇයි බස් කාරයොන්ගේ ප්‍රශ්න... මතකද නාරම්මලදි උන වැඩේ 😂... ඇයි ලංකා සර්ගෙ ආව කාලෙ මං ඔයා එක්ක වාරියපොල යන්න එනවා... මතකද අපි ඉස්සල්ලම ගියේ coffee point එකට ☕... ඒ කාලේ ලස්සනයි ඉතිම් සෑහෙන්න...
+
+මේ අවුරුද්දේ මට ඔයාගෙන් ඉල්ලන්න දෙයක් තියෙනවා 🙏...
+පුලුවන් නම් මට බොරු නොකර ඉන්න... විශ්වාසෙ ආපහු හදන්න මොනා උනත් යන්නෙ නැති වෙයි කියලා 🤝. වෙන අය ලං කර ගන්න එපා. මොකද මං මේක හෙන අමාරුවෙන් ඇදන් යන්නේ... මට ගෙදරින් සෑහෙන්න ප්‍රශ්න මේක නවත්තන්න කියලා. ගහනව බනිනවා එක්ක... ඒ දේවලුත් එක්ක ඔයත් අරහෙම කරද්දි මට කලකිරෙනවා 😞. ඒ හින්දා ඒ දේවල් ආයෙ කරන්න එපා...
+
+වැඩි දුර ඕනෙ නෑ... 2027.12.21 වෙනකල් පුලුවන් තරම් අල්ලන් ඉමුකො 📅. අපි දුර ගැන හිතන්න කලින් ලග ගැන හිතලා ඒ දේවල් අවුල් නොකර ඉන්න ඕනෙනෙ... ඒ හින්දා කොහොම හරි අල්ලන් ඉමු...
+        <div class="special-note-ending">
+          මං ඔයාට ගොඩක් ආදරෙයි.... ❤️‍🔥<br />
+          HAPPY ANNIVASARY MAGE LAMAYO... 🎉🥂💕
+        </div>
+      </div>
+
+      <!-- Your Note Form -->
+      <div class="note-form">
+        <h3>✍️ Your Note</h3>
+        <textarea
+          id="userNoteInput"
+          class="note-textarea"
+          placeholder="ඔයාගේ හිතේ තියෙන දේ මෙතන ලියන්න... 💖"
+        ></textarea>
+        <button class="btn" id="sendNoteBtn">📧 Send Note to My Gmail</button>
+        <div class="note-status" id="noteStatus"></div>
+      </div>
+    </section>
+
+    <!-- 5th Large Photo Below Notes -->
+    <section class="card">
+      <h2>💞 අපේ විශේෂ Photo එක</h2>
+      <div class="finale-photo-card" onclick="openLightbox(this)">
+        <img src="5.jpg" alt="Memory 5" />
+        <div class="finale-photo-caption">අපේ තවත් ලස්සන මතකයක් ❤️</div>
+      </div>
+    </section>
+
+    <div class="footer">Made with love 💕</div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+    <img id="lightboxImg" src="" alt="Preview" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <script>
+    // Floating hearts background
+    const heartBg = document.getElementById("heartBg");
+    const hearts = ["💖", "💕", "💗", "❤️", "✨"];
+
+    for (let i = 0; i < 20; i++) {
+      const span = document.createElement("span");
+      span.className = "floating-heart";
+      span.textContent = hearts[i % hearts.length];
+      span.style.left = Math.random() * 100 + "%";
+      span.style.animationDuration = 6 + Math.random() * 6 + "s";
+      span.style.animationDelay = Math.random() * 5 + "s";
+      span.style.fontSize = 16 + Math.random() * 16 + "px";
+      heartBg.appendChild(span);
+    }
+
+    const unlockTime = new Date("2026-12-21T00:00:00+05:30").getTime();
+    const countdownScreen = document.getElementById("countdownScreen");
+    const introOverlay = document.getElementById("introOverlay");
+    const flowerCover = document.getElementById("flowerCover");
+    const introTitle = document.getElementById("introTitle");
+    const mainContent = document.getElementById("mainContent");
+
+    const cdDays = document.getElementById("cdDays");
+    const cdHours = document.getElementById("cdHours");
+    const cdMinutes = document.getElementById("cdMinutes");
+    const cdSeconds = document.getElementById("cdSeconds");
+
+    let introStarted = false;
+
+    function pad(num) {
+      return String(num).padStart(2, "0");
+    }
+
+    function launchFlowerScreenCover() {
+      const flowers = ["🌸", "🌹", "🌺", "💐", "🌷", "🌼", "💖"];
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      // Center burst covering the entire screen
+      for (let i = 0; i < 95; i++) {
+        const f = document.createElement("span");
+        f.className = "burst-flower";
+        f.textContent = flowers[i % flowers.length];
+
+        const tx = (Math.random() - 0.5) * vw * 1.15;
+        const ty = (Math.random() - 0.5) * vh * 1.15;
+        const sc = 1.4 + Math.random() * 2.2;
+        const rot = (Math.random() - 0.5) * 520;
+
+        f.style.fontSize = (24 + Math.random() * 26) + "px";
+        f.style.setProperty("--tx", `${tx}px`);
+        f.style.setProperty("--ty", `${ty}px`);
+        f.style.setProperty("--sc", sc);
+        f.style.setProperty("--rot", `${rot}deg`);
+        f.style.setProperty("--dur", (1.2 + Math.random() * 0.9) + "s");
+        f.style.setProperty("--delay", (Math.random() * 0.28) + "s");
+
+        flowerCover.appendChild(f);
+        setTimeout(() => f.remove(), 3500);
+      }
+
+      // Falling petal shower
+      for (let i = 0; i < 45; i++) {
+        const p = document.createElement("span");
+        p.className = "petal";
+        p.textContent = flowers[i % flowers.length];
+        p.style.left = Math.random() * 100 + "%";
+        p.style.fontSize = (20 + Math.random() * 22) + "px";
+        p.style.animationDuration = (2.1 + Math.random() * 1.8) + "s";
+        p.style.animationDelay = (Math.random() * 0.9) + "s";
+        flowerCover.appendChild(p);
+        setTimeout(() => p.remove(), 4200);
+      }
+    }
+
+    function startIntroThenUnlock() {
+      if (introStarted) return;
+      introStarted = true;
+
+      countdownScreen.classList.add("hidden");
+      introOverlay.classList.add("active");
+
+      // 1. Couple walks in from both sides
+      requestAnimationFrame(() => {
+        introOverlay.classList.add("walk-in");
+      });
+
+      // 2. Toss bouquet up
+      setTimeout(() => {
+        introOverlay.classList.add("toss");
+      }, 1150);
+
+      // 3. Entire screen gets covered with flowers
+      setTimeout(() => {
+        introOverlay.classList.add("cover-flowers");
+        launchFlowerScreenCover();
+      }, 1750);
+
+      // 4. Suddenly pop "Happy Anniversary for us"
+      setTimeout(() => {
+        introTitle.classList.add("show");
+      }, 2250);
+
+      // 5. Fade out intro and reveal main page
+      setTimeout(() => {
+        mainContent.classList.remove("locked");
+        introOverlay.classList.add("fade-out");
+      }, 4500);
+
+      setTimeout(() => {
+        introOverlay.classList.remove("active");
+      }, 5400);
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = unlockTime - now;
+
+      if (diff <= 0) {
+        clearInterval(timerInterval);
+        startIntroThenUnlock();
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      cdDays.textContent = pad(days);
+      cdHours.textContent = pad(hours);
+      cdMinutes.textContent = pad(minutes);
+      cdSeconds.textContent = pad(seconds);
+    }
+
+    const timerInterval = setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Surprise note toggle
+    const btn = document.getElementById("surpriseBtn");
+    const box = document.getElementById("surpriseBox");
+
+    btn.addEventListener("click", () => {
+      box.classList.toggle("show");
+      btn.textContent = box.classList.contains("show")
+        ? "🙈 Note එක සඟවන්න"
+        : "💌 තව පොඩි Note එකක් බලන්න";
+    });
+
+    // Lightbox functions
+    function openLightbox(card) {
+      const img = card.querySelector("img");
+      const captionEl =
+        card.querySelector(".photo-caption") ||
+        card.querySelector(".finale-photo-caption");
+      const caption = captionEl ? captionEl.textContent : "";
+      document.getElementById("lightboxImg").src = img.src;
+      document.getElementById("lightboxCaption").textContent = caption;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox(event) {
+      if (
+        event.target.id === "lightbox" ||
+        event.target.classList.contains("lightbox-close")
+      ) {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+    }
+
+    // Send Your Note via Gmail / Mail app
+    const sendNoteBtn = document.getElementById("sendNoteBtn");
+    const userNoteInput = document.getElementById("userNoteInput");
+    const noteStatus = document.getElementById("noteStatus");
+
+    sendNoteBtn.addEventListener("click", () => {
+      const noteText = userNoteInput.value.trim();
+
+      if (!noteText) {
+        noteStatus.textContent = "කරුණාකරලා මුලින්ම මොනවා හරි ලියන්න 🥺";
+        noteStatus.classList.add("show");
+        return;
+      }
+
+      const toEmail = "oshadaamara07@gmail.com";
+      const subject = encodeURIComponent("Anniversary Note For You 💖");
+      const body = encodeURIComponent(noteText);
+
+      window.location.href = `mailto:${toEmail}?subject=${subject}&body=${body}`;
+
+      noteStatus.textContent = "Email app එක open වෙයි — Send button එක ඔබන්න! 💕";
+      noteStatus.classList.add("show");
+    });
+  </script>
+</body>
+</html>
